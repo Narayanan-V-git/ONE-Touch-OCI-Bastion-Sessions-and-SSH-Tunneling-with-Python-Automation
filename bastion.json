@@ -1,0 +1,55 @@
+{
+    "delay_in_seconds": 5,
+    "no_of_bastions_cycle": 5,
+    "max_retry_for_ssh_tunneling": 2,
+    "accounts": [
+        {
+            "name": "ProjectA-DEV",
+            "oci_profile": "PROFILE_A",
+            "oc_profile_config_path": "C:/path/to/oci/config",
+            "private_key": "C:/path/to/private.key",
+            "public_key": "C:/path/to/public.key",
+            "bastion_id": "ocid1.bastion.oc1.<masked>",
+            "private_ip": "10.0.0.11",
+            "port": 1521,
+            "local_port": 1234,
+            "session_name_prefix": "dev-",
+            "bastion_endpoint": "host.bastion.region.oci.oraclecloud.com",
+            "session_ttl_in_seconds": 10800,
+            "bastion_session": "ocid1.bastionsession.oc1.<masked>",
+            "ssh_template": "ssh -i \"<private_key>\" -N -L <local_port>:<private_ip>:<port> -p 22 {session}@<bastion_endpoint>"
+        },
+        {
+            "name": "ProjectA-UAT",
+            "oci_profile": "PROFILE_A",
+            "oc_profile_config_path": "C:/path/to/oci/config",
+            "private_key": "C:/path/to/private.key",
+            "public_key": "C:/path/to/public.key",
+            "bastion_id": "ocid1.bastion.oc1.<masked>",
+            "private_ip": "10.0.0.12",
+            "port": 1521,
+            "local_port": 1235,
+            "session_name_prefix": "uat-",
+            "bastion_endpoint": "host.bastion.region.oci.oraclecloud.com",
+            "session_ttl_in_seconds": 10800,
+            "bastion_session": "",
+            "ssh_template": "ssh -i \"<private_key>\" -N -L <local_port>:<private_ip>:<port> -p 22 {session}@<bastion_endpoint>"
+        },
+        {
+            "name": "ProjectB-PROD",
+            "oci_profile": "PROFILE_B",
+            "oc_profile_config_path": "C:/path/to/oci/config",
+            "private_key": "C:/path/to/prod.private.key",
+            "public_key": "C:/path/to/prod.public.key",
+            "bastion_id": "ocid1.bastion.oc1.<masked>",
+            "private_ip": "10.0.1.10",
+            "port": 3306,
+            "local_port": 1240,
+            "session_name_prefix": "prod-",
+            "bastion_endpoint": "host.bastion.region.oci.oraclecloud.com",
+            "session_ttl_in_seconds": 10800,
+            "bastion_session": "",
+            "ssh_template": "ssh -i \"<private_key>\" -N -L <local_port>:<private_ip>:<port> -p 22 {session}@<bastion_endpoint>"
+        }
+    ]
+}
